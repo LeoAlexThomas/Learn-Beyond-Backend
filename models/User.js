@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema({
     enum: ["student", "tutor", "admin"],
     required: true,
   },
+  isProfileCompleted: {
+    type: Boolean,
+    default: false,
+  },
   avatar: {
     type: String,
     default:

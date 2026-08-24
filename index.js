@@ -3,6 +3,7 @@ import express from "express";
 import connectDB from "./config/dbConfig.js";
 import cors from "cors";
 import authServices from "./routes/authServices.js";
+import profileServices from "./routes/profileServices.js";
 
 dotenv.config();
 
@@ -22,6 +23,9 @@ app.get("/", (req, res) => {
 
 // Auth routes
 app.use("/api/auth", authServices);
+
+// Profile routes
+app.use("/api/profile", profileServices);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

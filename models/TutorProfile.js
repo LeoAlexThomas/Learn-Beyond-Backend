@@ -50,7 +50,7 @@ const tutorProfileSchema = new moongoose.Schema({
     type: [String],
     required: true,
   },
-  experience: {
+  experienceInYears: {
     type: String,
     required: true,
   },

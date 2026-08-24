@@ -6,7 +6,9 @@ dotenv.config();
 
 export const authMiddleware = async (req, res, next) => {
   try {
+    // getting token from header
     let token = req.headers.authorization;
+    // if token is missing
     if (!token) {
       return res.status(400).json({
         success: false,
@@ -16,6 +18,7 @@ export const authMiddleware = async (req, res, next) => {
     }
     token = token.split(" ")[1];
 
+    // verifying token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // removing password and token from user object and send to client
@@ -23,6 +26,7 @@ export const authMiddleware = async (req, res, next) => {
       "-password -token -resetPin -resetPinValidity",
     );
 
+    // if user is not found
     if (!user) {
       return res.status(401).json({
         success: false,
